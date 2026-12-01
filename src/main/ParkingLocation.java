@@ -11,7 +11,7 @@ public class ParkingLocation {
     private final List<ParkingSlot> slots;
     private final Map<String, ParkingSlot> slotById = new HashMap<>();
 
-    //constructor
+    // Constructor
     public ParkingLocation(String name, double distance, Rate rate, String notes,
                            List<ParkingSlot> slots) {
         if (name == null || distance < 0 || name.isBlank() || rate == null||slots == null) {
@@ -24,13 +24,13 @@ public class ParkingLocation {
         this.notes = notes;
         this.slots = new ArrayList<>(slots);
 
-        //add the id and slot obj to the hashmap
+        // add the id and slot obj to the hashmap
         for(ParkingSlot slot: this.slots) {
             slotById.put(slot.getSlotId(), slot);
         }
     }
 
-    //getters
+    // Getters
     public int getCapacity() {
         return slots.size();
     }
@@ -50,11 +50,10 @@ public class ParkingLocation {
         return notes;
     }
     public List<ParkingSlot> getSlots() {
-        return new ArrayList<>(slots); //send copy of it only so cant accidentally change
+        return new ArrayList<>(slots);
     }
 
     /**
-     *
      * @param name parking area name
      * @param slotsPerFlr each index represents a floor, value in index is amnt of slots (ex: [3,2] 3 slots in F1, 2 slots in F2)
      * @return create slots in parking area
@@ -62,19 +61,14 @@ public class ParkingLocation {
     public static List<ParkingSlot> generateSlots(String name,String code, int[] slotsPerFlr){
         List<ParkingSlot> slots = new ArrayList<>();
 
-        for (int f = 0; f < slotsPerFlr.length; f++ ) {//for each floor
-
-            for(int i = 1; i <= slotsPerFlr[f]; i++){//each slot
-                //creating id (we can change it or add if u guys want)
+        for (int f = 0; f < slotsPerFlr.length; f++ ) { // By floor
+            for(int i = 1; i <= slotsPerFlr[f]; i++){ // By slot
                 String floor = String.valueOf(f + 1);
                 String slotNo = String.valueOf(i);
-
                 String id = code + "-F" +floor + "-" + slotNo;
-                slots.add(new ParkingSlot(id, name, f + 1)); //add new slot obj to arraylist
+                slots.add(new ParkingSlot(id, name, f + 1));
             }
-
         }
-
         return slots;
     }
 }

@@ -31,7 +31,7 @@ public class Rate {
         this.extraFee = extraFee;
     }
 
-    //getters
+    // Getters
     public RateType getType() {
         return type;
     }
@@ -49,7 +49,6 @@ public class Rate {
         if(hours < 0){
             throw new IllegalArgumentException("Hours cannot be negative");
         }
-
         if (type == RateType.FIXED){
            return baseFee;
         }
@@ -62,6 +61,4 @@ public class Rate {
         }
         return baseFee;
     }
-
-
 }

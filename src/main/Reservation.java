@@ -14,7 +14,7 @@ public class Reservation {
     private final LocalDateTime start;
     private final LocalDateTime end;
 
-    //constructor
+    // Constructor
     public Reservation(String reservationId, String username, String slotId,
                        String locationName, ReservationStatus status, double
                        durationHours, double totalAmount, LocalDateTime start) {
@@ -30,7 +30,7 @@ public class Reservation {
         this.end = start.plusMinutes(Math.round(durationHours * 60));
     }
 
-    //getters
+    // Getters
     public String getReservationId() {
         return reservationId;
     }

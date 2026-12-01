@@ -23,13 +23,13 @@ public class ParkingStatMenu {
             System.out.println(Main.Colors.paint(Main.Colors.YELLOW, "\n" + header("DLSU PARKING STATUS & GUIDE")));
             System.out.println(Main.Colors.paint(Main.Colors.CYAN, "\t\t\t\t\t\t\t\t\t\t(As of " + now.format(format) + ")"));
 
-            //go through each parking location
+            // Go through each parking location
             for(int i = 0; i < locations.size(); i++){
                 ParkingLocation loc = locations.get(i);
 
                 int freeCount = reservations.findFree(loc, now, 1).size();
 
-                //displaying status for each parking
+                // Displaying status for each parking
                 System.out.println(Main.Colors.paint(Main.Colors.YELLOW, divider));
                 System.out.println("\t" + (i + 1) + ". " + loc.getName());
 
@@ -37,10 +37,8 @@ public class ParkingStatMenu {
                 System.out.println("\t\tFree Slots:\t\t\t" + Main.Colors.paint(freeCount > 0 ? Main.Colors.GREEN : Main.Colors.RED, free));
                 showGuide(loc, now);
             }
-
             System.out.println(Main.Colors.paint(Main.Colors.YELLOW, divider));
             System.out.println(Main.Colors.paint(Main.Colors.YELLOW, FOOTER));
-
             int selection = Input.readInt(Main.Colors.paint(Main.Colors.CYAN, "\nPress 1 to refresh the page (0 to go back): "), 0, 1);
             if(selection == 0)return;
             if(selection == 1)continue;
@@ -49,7 +47,6 @@ public class ParkingStatMenu {
     }
 
     private void showGuide(ParkingLocation loc, LocalDateTime now){
-
         System.out.println("\t\tDistance to Campus:\t" + loc.getDistance());
         Rate rate = loc.getRate();
         if (rate.getType() == RateType.FIXED){
@@ -66,7 +63,6 @@ public class ParkingStatMenu {
 
     }
 
-    /** yellow title bar */
     private static String header(String title) {
         String pattern = "── ⋅ ⋅ ".repeat(30);
         int side = (FOOTER.length() - title.length() - 4) / 2;   // decoration on each side of the title

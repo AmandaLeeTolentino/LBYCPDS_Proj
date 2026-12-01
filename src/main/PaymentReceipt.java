@@ -180,7 +180,7 @@ public class PaymentReceipt {
         }
     }
 
-    // helper
+    // Helper
     private static String describeRate(Rate rate) {
         if (rate.getType() == RateType.FIXED) {
             return String.format("FIXED - Php %.2f flat fee", rate.getBaseFee());

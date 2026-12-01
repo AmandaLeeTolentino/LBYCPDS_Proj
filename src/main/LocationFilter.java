@@ -4,7 +4,7 @@ import java.util.*;
 
 /**
  * Filter Category feature: narrows down / sorts the parking locations
- * by distance, rate, or promo, then lets the user pick one to reserve.
+ * by distance or rate, then lets the user pick one to reserve.
  */
 public class LocationFilter {
     private final List<ParkingLocation> locations;
@@ -13,17 +13,15 @@ public class LocationFilter {
     private final Scanner scanner;
     private final String banner = " ⋅".repeat(75);
 
-    public LocationFilter(List<ParkingLocation> locations, ReservationService res,
-                          String username, Scanner scanner) {
+    public LocationFilter(List<ParkingLocation> locations, ReservationService res, String username, Scanner scanner) {
         this.locations = locations;
         this.res = res;
         this.username = username;
         this.scanner = scanner;
     }
 
-    // ---------------------------------------------------------------- DISTANCE
-
-    /** Shows every location from nearest to farthest from the main campus. */
+    // ---------- FILTER BY DISTANCE ----------
+    /** Shows every location from nearest to farthest to the main campus. */
     public void filterByDistance() {
         List<ParkingLocation> sorted = new ArrayList<>(locations);
         sorted.sort(Comparator.comparingDouble(ParkingLocation::getDistance));
@@ -33,8 +31,7 @@ public class LocationFilter {
         pickAndReserve(sorted);
     }
 
-    // -------------------------------------------------------------------- RATE
-
+    // ---------- FILTER BY RATE ----------
     /** Asks for FIXED or HOURLY, then shows the matching locations with base hours and price. */
     public void filterByRate() {
         while (true) {
@@ -61,7 +58,7 @@ public class LocationFilter {
             for (ParkingLocation loc : locations) {
                 if (loc.getRate().getType() == type) matches.add(loc);
             }
-            matches.sort(Comparator.comparingDouble(l -> l.getRate().getBaseFee())); // cheapest first
+            matches.sort(Comparator.comparingDouble(l -> l.getRate().getBaseFee()));
 
             if (matches.isEmpty()) {
                 System.out.println("\nNo parking areas with a " + type + " rate.");
@@ -81,8 +78,7 @@ public class LocationFilter {
     }
 
     /** Prints the numbered list; 'detail' supplies the one line that depends on the filter. */
-    private void printLocations(List<ParkingLocation> list,
-                                java.util.function.Function<ParkingLocation, String> detail) {
+    private void printLocations(List<ParkingLocation> list, java.util.function.Function<ParkingLocation, String> detail) {
         int n = 0;
         for (ParkingLocation loc : list) {
             System.out.println(Main.Colors.paint(Main.Colors.YELLOW,banner));
@@ -108,7 +104,6 @@ public class LocationFilter {
                     return;
                 }
             } catch (NumberFormatException e) {
-                // fall through to the message
             }
             System.out.println(Main.Colors.paint(Main.Colors.RED,"\nInvalid input! Enter a number from 0 to " + list.size() + "."));
         }

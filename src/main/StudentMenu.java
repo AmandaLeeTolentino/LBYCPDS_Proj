@@ -55,7 +55,7 @@ public class StudentMenu {
         }
     }
 
-    public static void showTransactionHistory(Scanner scanner, String username) { // change to name
+    public static void showTransactionHistory(Scanner scanner, String username) {
         java.time.format.DateTimeFormatter dateFmt = java.time.format.DateTimeFormatter.ofPattern("MMM d, yyyy");
         java.time.format.DateTimeFormatter timeFmt = java.time.format.DateTimeFormatter.ofPattern("h:mm a");
         String name = LoginRegistration.getDisplayName(username);
@@ -67,9 +67,9 @@ public class StudentMenu {
         double totalSpent = 0;
 
         for (Reservation r : ReservationHistoryWriter.loadCsv()) {
-            if (!r.getUsername().equals(username)) continue;   // not this user's row, skip
+            if (!r.getUsername().equals(username)) continue;
 
-            if (counter == 0) {   // print the table header once, before the first row
+            if (counter == 0) {
                 System.out.println(Main.Colors.paint(Main.Colors.CYAN,String.format("\n%-4s %-6s %-22s %-11s %-13s %-19s %-9s %-12s %s",
                         "#", "ID", "Building", "Slot", "Date", "Time", "Duration", "Fee", "Status")));
                 System.out.println(Main.Colors.paint(Main.Colors.CYAN,"⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ ⋅ "));
@@ -101,7 +101,6 @@ public class StudentMenu {
             System.out.println(String.format("Total spent:\t\t\tPhp %.2f", totalSpent));
         }
 
-        // footer: same width as the header above (the header gets longer with longer names)
         String middle = "  ✩  ";
         int rest = top.length() - 2 - middle.length();
         String pattern = "── ⋅ ⋅ ".repeat(top.length() / 6 + 1);

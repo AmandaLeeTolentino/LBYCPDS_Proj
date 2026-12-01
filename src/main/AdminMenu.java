@@ -74,7 +74,7 @@ public class AdminMenu {
         }
     }
 
-    // ---------- 1. MOST USED  ----------
+    // ---------- 1. MOST USED PARKING ----------
     private static void showMostUsedMenu(Scanner scanner) {
         java.time.LocalDate date = askDate(scanner);
 
@@ -132,7 +132,7 @@ public class AdminMenu {
         }
     }
 
-    // ---------- 2. AVERAGE HOURS ----------
+    // ---------- 2. AVERAGE PARKING HOURS ----------
     private static void showAverageHours(Scanner scanner) {
         java.time.LocalDate date = askDate(scanner);
         double total = 0;
@@ -157,7 +157,7 @@ public class AdminMenu {
         pressEnter(scanner);
     }
 
-    // ---------- 3. PEAK HOURS ----------
+    // ---------- 3. PEAK RESERVATION HOURS ----------
     private static void showPeakHours(Scanner scanner) {
         java.time.LocalDate date = askDate(scanner);
         int[] perHour = new int[24]; // start-time hour -> number of reservations
@@ -186,7 +186,7 @@ public class AdminMenu {
         pressEnter(scanner);
     }
 
-    // ---------- 4. EARNINGS ----------
+    // ---------- 4. TOTAL DAILY EARNINGS ----------
     private static void showDailyEarnings(Scanner scanner) {
         java.time.LocalDate date = askDate(scanner);
         while (true) {
@@ -231,7 +231,7 @@ public class AdminMenu {
         }
     }
 
-    // ---------- helpers ----------
+    // ---------- HELPER METHODS ----------
     private static java.time.LocalDate askDate(Scanner scanner) {
         java.time.format.DateTimeFormatter fmt = java.time.format.DateTimeFormatter
                 .ofPattern("M-d-uuuu").withResolverStyle(java.time.format.ResolverStyle.STRICT);
@@ -260,7 +260,6 @@ public class AdminMenu {
         return 0;
     }
 
-    /** prints highest first and marks the top one(s); shows at most 'limit' rows */
     private static void printRanking(String title, String subtitle, Map<String, Integer> counts, String what, int limit) {
         List<Map.Entry<String, Integer>> rows = new ArrayList<>(counts.entrySet());
         rows.sort((a, b) -> b.getValue() - a.getValue());
@@ -314,7 +313,7 @@ public class AdminMenu {
         }
 
         java.time.LocalDateTime from = java.time.LocalDateTime.of(date, time);
-        java.time.LocalDateTime to = date.plusDays(1).atStartOfDay(); // end of that day
+        java.time.LocalDateTime to = date.plusDays(1).atStartOfDay();
 
         java.util.List<Reservation> taken = reservationService.getReservationsBetween(from, to);
 
@@ -343,13 +342,12 @@ public class AdminMenu {
     private static final String DIVIDER = " ⋅".repeat(75);
     private static final String FOOTER = "╰─ ── ⋅ ⋅ ── ── ⋅ ⋅ ── ── ⋅ ⋅ ── ── ⋅ ⋅ ── ── ⋅ ⋅ ── ── ⋅ ⋅   ✩   ⋅ ⋅ ── ── ⋅ ⋅ ── ── ⋅ ⋅ ── ── ⋅ ⋅ ── ── ⋅ ⋅ ── ── ⋅ ⋅ ── ─╯";
 
-    /** yellow title bar */
     private static void printHeader(String title, String subtitle) {
         String pattern = "── ⋅ ⋅ ".repeat(30);
-        int side = Math.max(4, (FOOTER.length() - title.length() - 4) / 2);   // decoration on each side of the title
-        String left = "╭─ " + pattern.substring(0, side - 3).replaceAll(" $", "─");   // don't end on a space
+        int side = Math.max(4, (FOOTER.length() - title.length() - 4) / 2);
+        String left = "╭─ " + pattern.substring(0, side - 3).replaceAll(" $", "─");
         int rightLength = Math.max(0, FOOTER.length() - left.length() - title.length() - 5);
-        String right = pattern.substring(0, rightLength).replaceAll(" $", "─");   // don't end on a space
+        String right = pattern.substring(0, rightLength).replaceAll(" $", "─");
         String bar = left + " " + title + " " + right + " ─╮";
         System.out.println(Main.Colors.paint(Main.Colors.YELLOW, "\n" + bar));
         if (subtitle != null) System.out.println(Main.Colors.paint(Main.Colors.CYAN, "\t\t\t\t" + subtitle));
@@ -359,7 +357,6 @@ public class AdminMenu {
         System.out.println(Main.Colors.paint(Main.Colors.YELLOW, FOOTER));
     }
 
-    /** yellow boxed menu with tab-indented options */
     private static void printMenu(String title, String... options) {
         String top = "╔══════════ ≪ " + title + " ≫ ══════════╗";
         System.out.println(Main.Colors.paint(Main.Colors.YELLOW, "\n" + top));
@@ -380,5 +377,4 @@ public class AdminMenu {
     private static String prettyDate(java.time.LocalDate date) {
         return "(" + date.format(java.time.format.DateTimeFormatter.ofPattern("MMM d, yyyy")) + ")";
     }
-
 }

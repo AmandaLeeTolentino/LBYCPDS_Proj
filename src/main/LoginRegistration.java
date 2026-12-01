@@ -9,8 +9,6 @@ public class LoginRegistration {
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-
-        // MAIN MENU !!!
         boolean menu = true;
         while (menu) {
         System.out.println(Main.Colors.paint(Main.Colors.YELLOW, """

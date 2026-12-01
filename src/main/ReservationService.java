@@ -65,7 +65,6 @@ public class ReservationService {
         return free;
     }
 
-
     /**
      * creates new reservation
      * @return reservation obj; will return null instead if invalid reservation
@@ -103,8 +102,6 @@ public class ReservationService {
         }
         list.add(r);//add reservation to slot's list
     }
-
-
 
     /**
      * @return all non-canceled reservations that overlap [from, to), sorted by building then start time
@@ -176,7 +173,7 @@ public class ReservationService {
      */
     public boolean cancelReservation(String reservationId){
         Reservation r = byId(reservationId);
-        if (r == null || r.getStatus() == ReservationStatus.CANCELED) return false; //if null or alrdy cancelled
+        if (r == null || r.getStatus() == ReservationStatus.CANCELED) return false;
 
         r.cancel();
         ReservationHistoryWriter.saveAll(allReservations.values());
@@ -192,19 +189,19 @@ public class ReservationService {
         for (List<Reservation> list : allReservations.values()) {
 
             for (Reservation r : list) {
-                //add to final list if booking is by given user
+                // Add to final list if booking is by given user
                 if (r.getUsername().equals(username)) {
                     userReservations.add(r);
                 }
             }
         }
-        //sort all reservations so the more recent starting ones are first
+        // Sort all reservations so the more recent starting ones are first
         userReservations.sort(Comparator.comparing(Reservation::getStart));
         return userReservations;
     }
 
 
-    //check if slot free and find free plus ignore certain slot if (cuz if same user wants to reserve same slot during overlapping time, might block)
+    // Check if slot free and find free
     public boolean isSlotFreeIgnore(String slotId, LocalDateTime start, double hours, String ignoreId) {
         List<Reservation> resInSlot = allReservations.get(slotId);
         if (resInSlot == null) return true;
@@ -233,12 +230,12 @@ public class ReservationService {
     public Reservation rescheduleReservation(String reservationId, ParkingSlot newSlot, ParkingLocation newLoc,
                                              LocalDateTime newStart, double newHours) {
 
-        Reservation old = byId(reservationId); //old reservation
+        Reservation old = byId(reservationId); // Old reservation
 
         if (old == null || old.getStatus() == ReservationStatus.CANCELED) return null;
         if (!isSlotFreeIgnore(newSlot.getSlotId(), newStart, newHours, reservationId)) return null;
 
-        //remove old entry from its previous slot list in the map
+        // Remove old entry from its previous slot list in the map
         List<Reservation> oldList = allReservations.get(old.getSlotId());
         if (oldList != null) {
             oldList.remove(old);
