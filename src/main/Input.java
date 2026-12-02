@@ -36,23 +36,6 @@ public class Input {
     }
 
     /**
-     * gets double input and makes sure it's greater than 0
-     */
-    public static double readPositiveDouble(String prompt) {
-        while (true) {
-            System.out.print(prompt);
-            try {
-                double value = input.nextDouble();
-                input.nextLine();
-                if (value > 0 && !Double.isInfinite(value)) return value;
-            } catch (InputMismatchException e) {
-                input.nextLine();
-            }
-            System.out.println(Main.Colors.paint(Main.Colors.RED,"Enter a number greater than 0."));
-        }
-    }
-
-    /**
      * gets double input and makes sure it's 0 or greater
      */
     public static double readNonNegativeDouble(String prompt) {
@@ -66,17 +49,6 @@ public class Input {
                 input.nextLine();
             }
             System.out.println(Main.Colors.paint(Main.Colors.RED,"Enter 0 or a positive amount."));
-        }
-    }
-    /**
-     * gets string input and makes sure it's not empty or just whitespaces
-     */
-    public static String readNonBlank(String prompt) {
-        while (true) {
-            System.out.print(prompt);
-            String line = input.nextLine().trim();
-            if (!line.isEmpty()) return line;
-            System.out.println(Main.Colors.paint(Main.Colors.RED,"This cannot be blank."));
         }
     }
 

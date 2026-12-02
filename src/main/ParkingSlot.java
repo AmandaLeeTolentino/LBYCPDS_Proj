@@ -17,9 +17,7 @@ public class ParkingSlot {
     public String getSlotId() {
         return slotId;
     }
-    public String getLocation() {
-        return location;
-    }
+
     public int getFloor() {
         return floor;
     }
